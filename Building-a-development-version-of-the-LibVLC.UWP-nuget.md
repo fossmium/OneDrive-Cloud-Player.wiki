@@ -19,7 +19,7 @@ sudo chown -R 499:499 vlc-uwp-volume
 ```
 Start the container, bind the volume and exec into it:
 ```
-sudo docker run -it -v /home/$USER/vlc-uwp-volume:/home/videolan/vlc-uwp-volume registry.videolan.org/vlc-debian-llvm-uwp:20201201150955 bash
+sudo docker run -it -v ~/vlc-uwp-volume:/home/videolan/vlc-uwp-volume registry.videolan.org/vlc-debian-llvm-uwp:20201201150955 bash
 ```
 Now you should be in the container at `/build` as the `videolan` user.
 
