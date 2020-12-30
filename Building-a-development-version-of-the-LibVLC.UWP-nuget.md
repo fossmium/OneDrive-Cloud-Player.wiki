@@ -51,6 +51,6 @@ extras/package/win32/build.sh -c -a $HOST_ARCH $LIBVLC_EXTRA_BUILD_FLAGS $UWP_EX
 ```
 This will instruct the build script to create a debug build, install it in `/home/videolan/vlc-uwp-volume/` and map PDB symbol locations to `C:\sources\vlc-3.0\`. For a release build, `-r` should be added.
 
-It also creates a new contrib package in the contrib folder for each architecture, based on the current sources and with various VLC-specific patches applied. It is (at the time of writing) only possible on x86_64 to use a [prebuilt](https://artifacts.videolan.org/vlc-3.0/uwp64-libvlc-llvm/) contrib package.
+It also downloads all the third-party dependencies (called contrib) and creates a new contrib package in the contrib folder for each architecture, based on the current sources and with various VLC-specific patches applied. It is (at the time of writing) only possible on x86_64 to use a [prebuilt](https://artifacts.videolan.org/vlc-3.0/uwp64-libvlc-llvm/) contrib package. Again, see the VLC build script for instructions.
 
 //TODO: nuget packaging instructions
