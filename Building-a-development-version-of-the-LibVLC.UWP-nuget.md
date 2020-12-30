@@ -53,4 +53,4 @@ This will instruct the build script to create a debug build, install it in `/hom
 
 It also downloads all the third-party dependencies (called contrib) and creates a new contrib package in the contrib folder for each architecture, based on the current sources and with various VLC-specific patches applied. It is (at the time of writing) only possible on x86_64 to use a [prebuilt](https://artifacts.videolan.org/vlc-3.0/uwp64-libvlc-llvm/) contrib package. Again, see the VLC build script for instructions.
 
-//TODO: nuget packaging instructions
+//TODO: libaccess winrt plugin instructions, (nuget) packaging instructions
