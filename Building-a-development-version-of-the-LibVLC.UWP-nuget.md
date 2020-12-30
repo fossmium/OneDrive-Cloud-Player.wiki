@@ -30,4 +30,27 @@ cd ~/
 git clone https://code.videolan.org/videolan/vlc-3.0.git
 cd vlc-3.0
 ```
-//TODO: build instructions, nuget packaging
+Pick one of the `HOST_ARCH` variables, depending on the architecture:
+```
+export HOST_ARCH=i686
+export HOST_ARCH=x86_64
+```
+Note: The compiler can build for `armv7` and `aarch64` as well, but this is not tested.
+
+Now set the other environment variables:
+```
+export TRIPLET=$HOST_ARCH-w64-mingw32
+export LIBVLC_EXTRA_BUILD_FLAGS=-z
+export UWP_EXTRA_BUILD_FLAGS="-u -w"
+```
+This will set our host triplet to be used by the compiler, and some extra flags for the VLC [build script](https://code.videolan.org/videolan/vlc-3.0/-/blob/master/extras/package/win32/build.sh) specifically.
+
+Finally, we are ready to build:
+```
+extras/package/win32/build.sh -c -a $HOST_ARCH $LIBVLC_EXTRA_BUILD_FLAGS $UWP_EXTRA_BUILD_FLAGS -D c:/sources/vlc-3.0 -o /home/videolan/vlc-uwp-volume/
+```
+This will instruct the build script to create a debug build, install it in `/home/videolan/vlc-uwp-volume/` and map PDB symbol locations to `C:\sources\vlc-3.0\`. For a release build, `-r` should be added.
+
+It also creates a new contrib package in the contrib folder for each architecture, based on the current sources and with various VLC-specific patches applied. It is (at the time of writing) only possible on x86_64 to use a [prebuilt](https://artifacts.videolan.org/vlc-3.0/uwp64-libvlc-llvm/) contrib package.
+
+//TODO: nuget packaging instructions
