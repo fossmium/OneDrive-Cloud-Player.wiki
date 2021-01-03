@@ -53,4 +53,26 @@ This will instruct the build script to create a debug build, install it in `/hom
 
 It also downloads all the third-party dependencies (called contrib) and creates a new contrib package in the contrib folder for each architecture, based on the current sources and with various VLC-specific patches applied. It is (at the time of writing) only possible on x86_64 to use a [prebuilt](https://artifacts.videolan.org/vlc-3.0/uwp64-libvlc-llvm/) contrib package. Again, see the VLC build script for instructions.
 
+### Export package files
+After building the package on Linux you need to export the files to Windows.
+We will be creating a ``tar`` out of the files by using the following command.
+```
+sudo tar -czvf ~/LibVLC-UWP.tar.gz ~/vlc-uwp-volume/
+```
+#### VirtualBox 6 on Windows 10 running Ubuntu 20.04:
+We will use the shared folder functionality of VirtualBox to extract the file from the virtual machine.
+* First, go to ``Devices->Shared Folders->Shared Folders Settings...``
+* Press the `Add Share` button. This will open the Add Share window.
+* For the `Folder Path` field you need to choose a destination on the Windows host from where you will access the mount in the virtual machine, for example: `C:\Users\Tim\Desktop\VM_Mount`.
+* Check the `Auto-mount` checkbox.
+* As for the `Mount point` field, you have to give the path of the location where the directory will be mounted to inside the virtual machine. However, we do recommend making use of the [`/mnt`](http://www.linfo.org/mnt.html) directory, like: `/mnt/VM_Mount`.
+* Press the `OK` button in both the Settings window and the Add Share window when done.
+* Check inside the virtual machine if the the mount got created. 
+  * You can check this by executing the path of the mount in the terminal. An example would be `/mnt/VM_Mount/` which results, if the mount exists, in the following message being displayed: `bash: /mnt/VM_Mount/: Is a directory`. If the mount didn't get created try restarting the virtual machine. Don't forget marking the mount as permanent in the Add Share window before restarting.
+* Now that we are done setting up the mount we can move the `LibVLC-UWP.tar.gz` file to the mounted directory. Change the destination path when needed.
+```
+sudo mv ~/LibVLC-UWP.tar.gz /mnt/VM_Mount/
+```
+If everything worked correctly you can now access `LibVLC-UWP.tar.gz` inside the directory on Windows. In my case the file resides inside `C:\Users\Tim\Desktop\VM_Mount`.
+
 //TODO: libaccess winrt plugin instructions, (nuget) packaging instructions
