@@ -24,11 +24,15 @@ sudo docker run -it -v ~/vlc-uwp-volume:/home/videolan/vlc-uwp-volume registry.v
 Now you should be in the container at `/build` as the `videolan` user.
 
 ### Building LibVLC
-Switch to home and checkout the vlc 3.0 maintenance repo:
+Switch to home, checkout the vlc-3.0 and vlc-winrt repo's and apply WinRT specific patches:
 ```
 cd ~/
 git clone https://code.videolan.org/videolan/vlc-3.0.git
+git clone https://code.videolan.org/videolan/vlc-winrt.git
 cd vlc-3.0
+git config --global user.email "cone@example.com"
+git config --local user.name "Cony Cone"
+git am -3 ../vlc-winrt/libvlc/patches/*.patch
 ```
 Pick one of the `HOST_ARCH` variables, depending on the architecture:
 ```
@@ -55,7 +59,7 @@ It also downloads all the third-party dependencies (called contrib) and creates 
 
 ### Export package files
 After building the package on Linux you need to export the files to Windows.
-We will be creating a ``tar`` out of the files by using the following command.
+We will be creating a ``tar.gz`` out of the files by using the following command.
 ```
 sudo tar -czvf ~/LibVLC-UWP.tar.gz ~/vlc-uwp-volume/
 ```
