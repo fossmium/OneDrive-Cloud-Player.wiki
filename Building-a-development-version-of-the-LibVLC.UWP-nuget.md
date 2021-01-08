@@ -79,5 +79,5 @@ sudo mv ~/LibVLC-UWP.tar.gz /mnt/VM_Mount/
 ```
 If everything worked correctly you can now access `LibVLC-UWP.tar.gz` inside the directory on Windows. In my case the file resides inside `C:\Users\Tim\Desktop\VM_Mount`.
 
-//TODO: use vlc-winrt script to get patches and reduce size, instead of using vlc build script directly
+//TODO: use vlc-winrt script to get patches and reduce size, instead of using vlc build script directly. Also research how to get PDB's using this script
 //TODO: libaccess winrt plugin instructions, (nuget) packaging instructions
