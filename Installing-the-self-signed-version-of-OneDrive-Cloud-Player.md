@@ -8,7 +8,7 @@ Disclaimer: Use caution whenever you trust random people's binaries and certific
 
 ## Prerequisites
 
-To begin, you'll need to download the latest `*_SelfSigned.zip` package from the [releases](https://github.com/TimGels/OneDrive-Cloud-Player/releases) page. Unpack it somewhere you can find it easily. You'll also need administrator access on your local machine.
+To begin, you'll need to download the latest `*_SelfSigned.zip` package from the [releases](https://github.com/fossmium/OneDrive-Cloud-Player/releases) page, choosing the architecture which matches the architecture of your system. Unpack it somewhere you can find it easily. You'll also need administrator access on your local machine.
 
 ## Trusting the certificate
 
