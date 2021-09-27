@@ -16,7 +16,7 @@ If you've been following along, you should have a folder wtih two files (`.cer` 
 
 ## Installing the app
 
-Next, double-click the `.msixbundle` and hit Install. This should install the app and it's dependencies on your local machine. From there on, it can be found in the start menu like any other app.
+Next, double-click the `.msix` and hit Install. This should install the app and it's dependencies on your local machine. From there on, it can be found in the start menu like any other app.
 
 ## Uninstalling the certifcate
 
