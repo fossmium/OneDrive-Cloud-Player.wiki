@@ -12,7 +12,7 @@ To begin, you'll need to download the latest `*_SelfSigned.zip` package from the
 
 ## Trusting the certificate
 
-If you've been following along, you should have a folder wtih two files (`.cer` / `.msixbundle`) and a folder called `Dependencies` (since 1.2.2 there are also `.appxsym` files, you can ignore those). Double-click the `.cer` file and choose `Install Certificate...`. This will open the Certificate Import Wizard. Choose `Local Machine` as the Store Location and click next. Confirm the UAC prompt and choose `Place all certificates in the following store`. Then, click Browse and select the Trusted People store. Hit OK, the Next and then Finish. The certificate should now be installed.
+If you've been following along, you should have a folder wtih two files (`.cer` / `.msix`) and a folder called `Dependencies` (since 1.2.2 there are also `.appxsym` files, you can ignore those). Double-click the `.cer` file and choose `Install Certificate...`. This will open the Certificate Import Wizard. Choose `Local Machine` as the Store Location and click next. Confirm the UAC prompt and choose `Place all certificates in the following store`. Then, click Browse and select the Trusted People store. Hit OK, the Next and then Finish. The certificate should now be installed.
 
 ## Installing the app
 
