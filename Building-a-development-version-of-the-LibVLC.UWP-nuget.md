@@ -10,7 +10,7 @@ Next, pull the (at the time of writing) [latest](https://code.videolan.org/video
 ```
 $IMAGE="vlc-debian-llvm-uwp"
 curl https://registry.videolan.org/v2/$IMAGE/tags/list | jq '.tags |= sort_by(.)'
-docker image pull registry.videolan.org/vlc-debian-llvm-uwp:20201201150955
+docker image pull registry.videolan.org/vlc-debian-llvm-uwp:20211020111246
 ```
 
 This will take a while.
@@ -23,7 +23,7 @@ sudo chown -R 499:499 vlc-uwp-volume
 ```
 Start the container, bind the volume and exec into it:
 ```
-docker run -it -v ~/vlc-uwp-volume:/home/videolan/vlc-uwp-volume registry.videolan.org/vlc-debian-llvm-uwp:20201201150955 bash
+docker run -it -v ~/vlc-uwp-volume:/home/videolan/vlc-uwp-volume registry.videolan.org/vlc-debian-llvm-uwp:20211020111246 bash
 ```
 Now you should be in the container at `/build` as the `videolan` user.
 
