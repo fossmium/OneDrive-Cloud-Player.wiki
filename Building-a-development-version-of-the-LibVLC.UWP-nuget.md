@@ -8,7 +8,7 @@ Install [docker](https://docs.docker.com/engine/install/) for your distro using 
 Next, pull the (at the time of writing) [latest](https://code.videolan.org/videolan/docker-images/-/blob/master/get-docker-tags.sh) Debian image from Videolan, which includes the LLVM compiler:
 
 ```
-$IMAGE="vlc-debian-llvm-uwp"
+IMAGE="vlc-debian-llvm-uwp"
 curl https://registry.videolan.org/v2/$IMAGE/tags/list | jq '.tags |= sort_by(.)'
 docker image pull registry.videolan.org/vlc-debian-llvm-uwp:20211020111246
 ```
